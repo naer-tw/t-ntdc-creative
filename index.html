@@ -1,0 +1,1243 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>T-NTDC 台灣神經多樣性治療發展中心</title>
+    <meta name="description" content="每個大腦都是獨特的星系。T-NTDC 致力於建構神經多樣性友善的台灣社會。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0EA5E9;
+            --primary-light: #7DD3FC;
+            --primary-dark: #0369A1;
+            --secondary: #10B981;
+            --accent: #F59E0B;
+            --dark: #0F172A;
+            --light: #F8FAFC;
+            --gray: #64748B;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', -apple-system, sans-serif;
+            background: var(--light);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* === NAVIGATION === */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            text-decoration: none;
+            color: var(--dark);
+        }
+
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            font-weight: 900;
+        }
+
+        .logo-text {
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--gray);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .nav-cta {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white !important;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+        }
+
+        /* === HERO SECTION === */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 6rem 2rem 4rem;
+        }
+
+        /* Animated Background - Neural Network */
+        .neural-bg {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+        }
+
+        .neuron {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--primary);
+            opacity: 0.1;
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        .neuron:nth-child(1) { width: 300px; height: 300px; top: 10%; left: -5%; animation-delay: 0s; }
+        .neuron:nth-child(2) { width: 200px; height: 200px; top: 60%; left: 10%; animation-delay: 1s; background: var(--secondary); }
+        .neuron:nth-child(3) { width: 400px; height: 400px; top: 20%; right: -10%; animation-delay: 2s; }
+        .neuron:nth-child(4) { width: 150px; height: 150px; bottom: 10%; right: 20%; animation-delay: 0.5s; background: var(--accent); }
+        .neuron:nth-child(5) { width: 250px; height: 250px; bottom: 30%; left: 40%; animation-delay: 1.5s; background: var(--secondary); }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.1; }
+            50% { transform: scale(1.1); opacity: 0.2; }
+        }
+
+        /* Connection Lines SVG */
+        .connections {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+
+        .connection-line {
+            stroke: var(--primary);
+            stroke-width: 1;
+            fill: none;
+            opacity: 0.15;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawLine 3s ease forwards infinite;
+        }
+
+        @keyframes drawLine {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .hero-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            max-width: 600px;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(16, 185, 129, 0.1));
+            border: 1px solid rgba(14, 165, 233, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .badge-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--secondary);
+            border-radius: 50%;
+            animation: blink 2s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.3; }
+        }
+
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
+        .title-gradient {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-desc {
+            font-size: 1.25rem;
+            color: var(--gray);
+            line-height: 1.8;
+            margin-bottom: 2rem;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-label {
+            font-size: 0.875rem;
+            color: var(--gray);
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 10px 40px rgba(14, 165, 233, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(14, 165, 233, 0.4);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--dark);
+            border: 2px solid rgba(14, 165, 233, 0.2);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Hero Visual - Brain Illustration */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .brain-container {
+            position: relative;
+            width: 450px;
+            height: 450px;
+        }
+
+        /* Animated Brain SVG */
+        .brain-svg {
+            width: 100%;
+            height: 100%;
+            filter: drop-shadow(0 20px 60px rgba(14, 165, 233, 0.3));
+        }
+
+        .brain-path {
+            fill: none;
+            stroke: url(#brainGradient);
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-dasharray: 2000;
+            stroke-dashoffset: 2000;
+            animation: drawBrain 4s ease forwards;
+        }
+
+        @keyframes drawBrain {
+            to { stroke-dashoffset: 0; }
+        }
+
+        .brain-glow {
+            fill: url(#glowGradient);
+            opacity: 0.3;
+            animation: brainPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes brainPulse {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.5; transform: scale(1.02); }
+        }
+
+        /* Floating Elements */
+        .float-element {
+            position: absolute;
+            background: white;
+            border-radius: 16px;
+            padding: 1rem 1.5rem;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .float-element:nth-child(1) {
+            top: 10%;
+            right: -10%;
+            animation-delay: 0s;
+        }
+
+        .float-element:nth-child(2) {
+            bottom: 20%;
+            left: -15%;
+            animation-delay: 2s;
+        }
+
+        .float-element:nth-child(3) {
+            top: 50%;
+            right: -20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-15px); }
+        }
+
+        .float-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+        }
+
+        .float-icon.blue { background: rgba(14, 165, 233, 0.1); }
+        .float-icon.green { background: rgba(16, 185, 129, 0.1); }
+        .float-icon.orange { background: rgba(245, 158, 11, 0.1); }
+
+        .float-text {
+            font-size: 0.875rem;
+        }
+
+        .float-text strong {
+            display: block;
+            color: var(--dark);
+        }
+
+        .float-text span {
+            color: var(--gray);
+            font-size: 0.75rem;
+        }
+
+        /* === CRISIS SECTION === */
+        .crisis {
+            padding: 6rem 2rem;
+            background: white;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 4rem;
+        }
+
+        .section-tag {
+            display: inline-block;
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.1), rgba(16, 185, 129, 0.1));
+            color: var(--primary-dark);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .section-desc {
+            font-size: 1.125rem;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        /* Funnel Visualization */
+        .funnel-wrapper {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 4rem;
+        }
+
+        .funnel {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .funnel-level {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            font-weight: 700;
+            padding: 1.5rem;
+            border-radius: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .funnel-level:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 40px rgba(14, 165, 233, 0.3);
+        }
+
+        .funnel-level:nth-child(1) { width: 500px; }
+        .funnel-level:nth-child(2) { width: 400px; opacity: 0.85; }
+        .funnel-level:nth-child(3) { width: 300px; opacity: 0.7; }
+        .funnel-level:nth-child(4) { width: 200px; opacity: 0.55; background: linear-gradient(135deg, #EF4444, #F97316); }
+
+        .funnel-arrow {
+            color: var(--gray);
+            font-size: 1.5rem;
+        }
+
+        /* Crisis Cards */
+        .crisis-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .crisis-card {
+            background: var(--light);
+            border-radius: 24px;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .crisis-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .crisis-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-text {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        /* === MODULES SECTION === */
+        .modules {
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, var(--light) 0%, white 100%);
+        }
+
+        .modules-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+        }
+
+        .module-card {
+            background: white;
+            border-radius: 24px;
+            padding: 2rem;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .module-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 24px;
+            padding: 2px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .module-card:hover::after {
+            opacity: 1;
+        }
+
+        .module-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(14, 165, 233, 0.15);
+        }
+
+        .module-number {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.25rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+        }
+
+        .module-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .module-desc {
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* === TIMELINE SECTION === */
+        .timeline {
+            padding: 6rem 2rem;
+            background: var(--dark);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.1) 0%, transparent 70%);
+            transform: translate(-50%, -50%);
+        }
+
+        .timeline .section-tag {
+            background: rgba(14, 165, 233, 0.2);
+            color: var(--primary-light);
+        }
+
+        .timeline .section-title {
+            color: white;
+        }
+
+        .timeline .section-desc {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .timeline-track {
+            position: relative;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .timeline-line {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            width: 2px;
+            background: linear-gradient(180deg, var(--primary), var(--secondary));
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            display: flex;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(odd) {
+            flex-direction: row-reverse;
+            text-align: right;
+        }
+
+        .timeline-content {
+            width: calc(50% - 40px);
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 1.5rem;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 1.5rem;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border: 4px solid var(--dark);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+        }
+
+        .timeline-year {
+            font-size: 0.875rem;
+            color: var(--primary-light);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-title {
+            font-size: 1.125rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .timeline-desc {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+        }
+
+        /* === CTA SECTION === */
+        .cta {
+            padding: 6rem 2rem;
+            text-align: center;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .cta-container {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-title {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .cta-desc {
+            font-size: 1.25rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .cta .btn-primary {
+            background: white;
+            color: var(--primary-dark);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .cta .btn-primary:hover {
+            transform: translateY(-3px) scale(1.02);
+        }
+
+        /* === FOOTER === */
+        footer {
+            padding: 3rem 2rem;
+            background: var(--dark);
+            color: rgba(255, 255, 255, 0.6);
+            text-align: center;
+        }
+
+        .footer-orgs {
+            margin-bottom: 1rem;
+        }
+
+        .footer-orgs span {
+            margin: 0 1rem;
+        }
+
+        /* === RESPONSIVE === */
+        @media (max-width: 1024px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .hero-content {
+                max-width: 100%;
+            }
+
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-actions {
+                justify-content: center;
+            }
+
+            .brain-container {
+                width: 350px;
+                height: 350px;
+            }
+
+            .float-element {
+                display: none;
+            }
+
+            .modules-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .modules-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .funnel-level:nth-child(1) { width: 100%; }
+            .funnel-level:nth-child(2) { width: 85%; }
+            .funnel-level:nth-child(3) { width: 70%; }
+            .funnel-level:nth-child(4) { width: 55%; }
+
+            .timeline-line {
+                left: 20px;
+            }
+
+            .timeline-item,
+            .timeline-item:nth-child(odd) {
+                flex-direction: row;
+                text-align: left;
+                padding-left: 50px;
+            }
+
+            .timeline-content {
+                width: 100%;
+            }
+
+            .timeline-dot {
+                left: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav id="nav">
+        <div class="nav-container">
+            <a href="#" class="logo">
+                <div class="logo-icon">🧠</div>
+                <span class="logo-text">T-NTDC</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#crisis">危機現況</a></li>
+                <li><a href="#modules">六大模組</a></li>
+                <li><a href="#timeline">行動藍圖</a></li>
+                <li><a href="#cta" class="nav-cta">支持倡議</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <!-- Animated Neural Background -->
+        <div class="neural-bg">
+            <div class="neuron"></div>
+            <div class="neuron"></div>
+            <div class="neuron"></div>
+            <div class="neuron"></div>
+            <div class="neuron"></div>
+        </div>
+
+        <!-- Connection Lines -->
+        <svg class="connections" viewBox="0 0 1400 800">
+            <path class="connection-line" d="M100,200 Q400,100 700,300 T1300,200" style="animation-delay: 0s"/>
+            <path class="connection-line" d="M0,400 Q300,500 600,350 T1400,500" style="animation-delay: 1s"/>
+            <path class="connection-line" d="M200,600 Q500,400 800,550 T1200,400" style="animation-delay: 2s"/>
+        </svg>
+
+        <div class="hero-container">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="badge-dot"></span>
+                    政策倡議白皮書 2026
+                </div>
+                <h1 class="hero-title">
+                    每個大腦都是<br>
+                    <span class="title-gradient">獨特的星系</span>
+                </h1>
+                <p class="hero-desc">
+                    建立「台灣神經多樣性治療發展中心 T-NTDC」，
+                    從預防高風險結局、終結受虐悲劇，提升至國家未來人力資本與公共衛生之戰略核心。
+                </p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <div class="stat-value">10%</div>
+                        <div class="stat-label">ADHD 盛行率</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">1%</div>
+                        <div class="stat-label">實際治療率</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value">90%</div>
+                        <div class="stat-label">未獲協助</div>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <a href="#modules" class="btn btn-primary">
+                        <span>了解核心模組</span>
+                        <span>→</span>
+                    </a>
+                    <a href="#" class="btn btn-secondary">
+                        <span>📄</span>
+                        <span>下載白皮書</span>
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="brain-container">
+                    <!-- Brain SVG -->
+                    <svg class="brain-svg" viewBox="0 0 400 400">
+                        <defs>
+                            <linearGradient id="brainGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#0EA5E9"/>
+                                <stop offset="100%" stop-color="#10B981"/>
+                            </linearGradient>
+                            <radialGradient id="glowGradient" cx="50%" cy="50%" r="50%">
+                                <stop offset="0%" stop-color="#0EA5E9" stop-opacity="0.3"/>
+                                <stop offset="100%" stop-color="#10B981" stop-opacity="0"/>
+                            </radialGradient>
+                        </defs>
+                        <!-- Brain glow -->
+                        <ellipse class="brain-glow" cx="200" cy="200" rx="150" ry="140"/>
+                        <!-- Simplified brain outline -->
+                        <path class="brain-path" d="M200,60 
+                            C280,60 340,100 350,160 
+                            C360,220 340,260 320,280
+                            C300,300 280,320 260,340
+                            C240,360 220,370 200,370
+                            C180,370 160,360 140,340
+                            C120,320 100,300 80,280
+                            C60,260 40,220 50,160
+                            C60,100 120,60 200,60"/>
+                        <!-- Brain center fold -->
+                        <path class="brain-path" d="M200,80 C200,120 200,280 200,350" style="animation-delay: 0.5s"/>
+                        <!-- Left hemisphere details -->
+                        <path class="brain-path" d="M80,180 Q120,160 160,180 Q140,220 100,200" style="animation-delay: 1s"/>
+                        <path class="brain-path" d="M90,240 Q130,220 170,250 Q140,280 100,260" style="animation-delay: 1.2s"/>
+                        <!-- Right hemisphere details -->
+                        <path class="brain-path" d="M320,180 Q280,160 240,180 Q260,220 300,200" style="animation-delay: 1.4s"/>
+                        <path class="brain-path" d="M310,240 Q270,220 230,250 Q260,280 300,260" style="animation-delay: 1.6s"/>
+                        <!-- Neural connections -->
+                        <circle cx="120" cy="150" r="8" fill="#0EA5E9" opacity="0.6">
+                            <animate attributeName="r" values="6;10;6" dur="2s" repeatCount="indefinite"/>
+                        </circle>
+                        <circle cx="280" cy="150" r="8" fill="#10B981" opacity="0.6">
+                            <animate attributeName="r" values="6;10;6" dur="2s" repeatCount="indefinite" begin="0.5s"/>
+                        </circle>
+                        <circle cx="150" cy="280" r="6" fill="#F59E0B" opacity="0.6">
+                            <animate attributeName="r" values="4;8;4" dur="2s" repeatCount="indefinite" begin="1s"/>
+                        </circle>
+                        <circle cx="250" cy="280" r="6" fill="#0EA5E9" opacity="0.6">
+                            <animate attributeName="r" values="4;8;4" dur="2s" repeatCount="indefinite" begin="1.5s"/>
+                        </circle>
+                    </svg>
+
+                    <!-- Floating Elements -->
+                    <div class="float-element">
+                        <div class="float-icon blue">🎯</div>
+                        <div class="float-text">
+                            <strong>早期介入</strong>
+                            <span>關鍵黃金期</span>
+                        </div>
+                    </div>
+                    <div class="float-element">
+                        <div class="float-icon green">🤝</div>
+                        <div class="float-text">
+                            <strong>跨部會協作</strong>
+                            <span>整合資源</span>
+                        </div>
+                    </div>
+                    <div class="float-element">
+                        <div class="float-icon orange">💡</div>
+                        <div class="float-text">
+                            <strong>去標籤化</strong>
+                            <span>擁抱多元</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Crisis Section -->
+    <section id="crisis" class="crisis">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">⚠️ 系統性失靈</span>
+                <h2 class="section-title">就醫漏斗：從困擾到治療的斷層</h2>
+                <p class="section-desc">
+                    台灣每 4 人中就有 1 人受精神情緒困擾，但層層關卡下，最終獲得治療的僅剩 1%。
+                </p>
+            </div>
+
+            <!-- Funnel Visualization -->
+            <div class="funnel-wrapper">
+                <div class="funnel">
+                    <div class="funnel-level">25% — 每 4 人中 1 人受精神情緒困擾</div>
+                    <div class="funnel-arrow">▼</div>
+                    <div class="funnel-level">10% — ADHD 盛行率（多數未察覺）</div>
+                    <div class="funnel-arrow">▼</div>
+                    <div class="funnel-level">5% — 願意尋求協助</div>
+                    <div class="funnel-arrow">▼</div>
+                    <div class="funnel-level">1% — 實際獲得治療</div>
+                </div>
+            </div>
+
+            <!-- Crisis Cards -->
+            <div class="crisis-cards">
+                <div class="crisis-card">
+                    <div class="card-icon">🏥</div>
+                    <h3 class="card-title">醫療量能斷層</h3>
+                    <p class="card-text">
+                        兒童青少年精神科醫師嚴重不足，平均等待看診時間超過 3 個月，
+                        錯過早期介入的黃金時期。
+                    </p>
+                </div>
+                <div class="crisis-card">
+                    <div class="card-icon">🏫</div>
+                    <h3 class="card-title">教育銜接斷層</h3>
+                    <p class="card-text">
+                        學校輔導系統與醫療體系缺乏整合，特教資源分配不均，
+                        學生在校園中難以獲得適切支持。
+                    </p>
+                </div>
+                <div class="crisis-card">
+                    <div class="card-icon">👨‍👩‍👧</div>
+                    <h3 class="card-title">家庭支持斷層</h3>
+                    <p class="card-text">
+                        家長缺乏正確認知與支援管道，社會汙名化導致延誤就醫，
+                        家庭承受巨大壓力卻孤立無援。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modules Section -->
+    <section id="modules" class="modules">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">🧩 解決方案</span>
+                <h2 class="section-title">T-NTDC 六大核心模組</h2>
+                <p class="section-desc">
+                    從預防、發現、介入到轉銜，建構完整的神經多樣性支持生態系統。
+                </p>
+            </div>
+
+            <div class="modules-grid">
+                <div class="module-card">
+                    <div class="module-number">01</div>
+                    <h3 class="module-title">早期發現機制</h3>
+                    <p class="module-desc">
+                        整合健兒門診、幼兒園篩檢，建立標準化評估流程，
+                        及早識別神經多樣性特質。
+                    </p>
+                </div>
+                <div class="module-card">
+                    <div class="module-number">02</div>
+                    <h3 class="module-title">跨專業評估中心</h3>
+                    <p class="module-desc">
+                        結合精神科、心理、職能治療、語言治療等專業，
+                        提供一站式完整評估服務。
+                    </p>
+                </div>
+                <div class="module-card">
+                    <div class="module-number">03</div>
+                    <h3 class="module-title">家庭賦能計畫</h3>
+                    <p class="module-desc">
+                        提供親職教育、家庭諮詢、喘息服務，
+                        強化家庭支持系統與照顧能力。
+                    </p>
+                </div>
+                <div class="module-card">
+                    <div class="module-number">04</div>
+                    <h3 class="module-title">學校支持網絡</h3>
+                    <p class="module-desc">
+                        培訓教師、建立校內支援團隊，
+                        打造神經多樣性友善的學習環境。
+                    </p>
+                </div>
+                <div class="module-card">
+                    <div class="module-number">05</div>
+                    <h3 class="module-title">轉銜服務系統</h3>
+                    <p class="module-desc">
+                        從幼兒園到職場，建立無縫銜接的支持體系，
+                        確保每個階段都有適切資源。
+                    </p>
+                </div>
+                <div class="module-card">
+                    <div class="module-number">06</div>
+                    <h3 class="module-title">研究與倡議</h3>
+                    <p class="module-desc">
+                        建立本土化研究資料庫，推動政策倡議，
+                        促進社會對神經多樣性的理解與接納。
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section id="timeline" class="timeline">
+        <div class="section-container">
+            <div class="section-header">
+                <span class="section-tag">📅 行動藍圖</span>
+                <h2 class="section-title">三階段推動計畫</h2>
+                <p class="section-desc">
+                    從立法倡議到全國推廣，逐步建構完整的支持體系。
+                </p>
+            </div>
+
+            <div class="timeline-track">
+                <div class="timeline-line"></div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">第一階段 2026-2027</div>
+                        <h3 class="timeline-title">基礎建設期</h3>
+                        <p class="timeline-desc">
+                            推動《神經多樣性權益保障法》立法、建立示範中心、
+                            培訓種子師資、發展評估工具。
+                        </p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">第二階段 2028-2029</div>
+                        <h3 class="timeline-title">擴展服務期</h3>
+                        <p class="timeline-desc">
+                            六都設立區域中心、建立跨部會協作機制、
+                            推動學校全面導入支持系統。
+                        </p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-year">第三階段 2030+</div>
+                        <h3 class="timeline-title">全國普及期</h3>
+                        <p class="timeline-desc">
+                            各縣市設立服務據點、建立永續營運模式、
+                            成為亞太區域神經多樣性支援典範。
+                        </p>
+                    </div>
+                    <div class="timeline-dot"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section id="cta" class="cta">
+        <div class="cta-container">
+            <h2 class="cta-title">一起為神經多樣性發聲</h2>
+            <p class="cta-desc">
+                每一份支持，都是改變的力量。<br>
+                加入我們，共同建構一個真正包容多元的社會。
+            </p>
+            <a href="#" class="btn btn-primary">
+                <span>📝</span>
+                <span>支持倡議連署</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-orgs">
+            <span>社團法人台灣青少年神經多樣性行動協會</span>
+            <span>×</span>
+            <span>國教行動聯盟</span>
+        </div>
+        <p>© 2026 T-NTDC. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('nav');
+            if (window.scrollY > 50) {
+                nav.classList.add('scrolled');
+            } else {
+                nav.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe cards and modules
+        document.querySelectorAll('.crisis-card, .module-card, .timeline-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
